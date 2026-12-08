@@ -8,5 +8,78 @@ html,body{
     width:100%;
     background-color: #111;
     color:#fff;
-    font-family: 'Comic Sans MS';
+    font-family: monospace;
+
+}
+.hidden{
+    display: none;
+}
+.correct   { 
+    color: green; 
+}
+.incorrect { 
+    color: white; background: red; 
+}
+.current   { 
+    border-bottom: 2px solid #fff; 
+}
+.active  { 
+        color:aqua;
+     }
+.window{
+    border: 1px solid white;
+    max-width: 1000px; margin: 40px auto;
+}
+.top{
+    border: 1px solid white;
+    display: flex;
+    justify-content: space-between;
+}
+.modes{
+    border: 1px solid rgb(251, 61, 61);
+    display:flex;
+    gap:5px;
+}
+.interval{
+    border: 1px solid aquamarine
+}
+.count{
+    border: 1px solid rgb(26, 118, 255);
+        font-size: 30px;
+}
+.mid{
+    border: 1px solid white;
+}
+.passage{
+    border: 1px solid rgba(255, 255, 255, 0.326);
+        font-size: 30px;
+}
+.msg{
+    border: 1px solid white;
+}
+.bottom{
+    border: 1px solid rgb(251, 255, 22);
+    display: flex;
+    justify-content: space-between;
+}
+.results{
+    border: 1px solid white;
+}
+.parameters{
+    display: flex;
+}
+.metric{
+    border: 1px solid maroon;
+    display: flex;
+    flex-direction: column;
+}
+.value{
+
+}
+.wpm{}
+.accuracy{}
+.best{}
+.chars{}
+.reset{
+
 }
