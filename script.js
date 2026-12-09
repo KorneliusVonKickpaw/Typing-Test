@@ -57,6 +57,21 @@ const state = {
 function endTest(){};
 
 document.addEventListener("keydown", function (evt){
+    if(evt.key==="Backspace"){
+        if(state.index==0){
+            return;
+        }
+        else if (state.status =="finished"){
+            return;
+        }
+        else{
+            letters[state.index].className="letters";
+            state.index = state.index-1;
+            letters[state.index].className="letters current";
+        }
+    }
+
+
     let key = ""; 
     if((evt.key.length===1)&&((state.status)!=="finished")&&(evt.ctrlKey==false)&&(evt.altKey==false)&&(evt.metaKey==false)){
         evt.preventDefault();
@@ -92,5 +107,6 @@ document.addEventListener("keydown", function (evt){
         }
     }
     if(state.status==="finished") endTest();
+    console.log(state);
 })
 
