@@ -1,9 +1,6 @@
-let mode; 
+let mode=30; 
 const modesEl = document.getElementById("modes");
-modesEl.addEventListener("click", (evt)=>{
-    if(evt.target.dataset.seconds)
-    mode=Number(evt.target.dataset.seconds);
-})
+const intervalsEl = document.getElementsByClassName("interval");
 const counterEl= document.getElementById("count");
 const passageEl= document.getElementById("passage");
 const hintEl= document.getElementById("hint");
@@ -14,7 +11,30 @@ const accuracyEl= document.getElementById("accuracy");
 const bestEl= document.getElementById("best");
 const charsEl= document.getElementById("chars");
 const restartEl= document.getElementById("reset");
-let passage="";
+let passage="";let letters;
+const state = {
+  index: 0,              
+  status: "ready",       
+  totalKeystrokes: 0,    
+  correctKeystrokes: 0, 
+  startTime:0, 
+  timerId: null,         
+  endTime: 0,            
+};
+
+modesEl.addEventListener("click", (evt)=>{
+    if(evt.target.dataset.seconds){
+        for(let i=0;i<3;i++){
+            intervalsEl[i].className="interval";
+        }
+        mode=Number(evt.target.dataset.seconds);
+        evt.target.className="interval active";
+        evt.target.blur();
+    }
+    console.log(mode);
+    counterEl.textContent=mode;
+})
+
 function generatePassage(count){
     let string="";
     for(let i=0; i<count; i++){
@@ -29,7 +49,7 @@ function generatePassage(count){
     return string;
 }
 passage = generatePassage(100);
-let letters;
+
 function renderPassage(string){
     passageEl.textContent="";
     for(let ch of string){
@@ -43,18 +63,23 @@ function renderPassage(string){
 }
 renderPassage(passage);
 
+function startTest(){
+    state.startTime = Date.now();
+    state.endTime= state.startTime + (mode*1000);
+    state.timerId = setInterval(function(){
+        const remTime = Math.ceil((state.endTime - Date.now())/1000.0);
+        counterEl.textContent=remTime;
+        if (remTime<=0) {
+            endTest();
+        }
+    },100);
+    state.status='running';
+}
 
-const state = {
-  index: 0,              
-  status: "ready",       
-  totalKeystrokes: 0,    
-  correctKeystrokes: 0,  
-  duration: 30,           
-  timerId: null,         
-  endTime: 0,            
+function endTest(){
+    state.status="finished";
+    clearInterval(state.timerId);
 };
-
-function endTest(){};
 
 document.addEventListener("keydown", function (evt){
     if(evt.key==="Backspace"){
@@ -70,12 +95,10 @@ document.addEventListener("keydown", function (evt){
             letters[state.index].className="letters current";
         }
     }
-
-
     let key = ""; 
     if((evt.key.length===1)&&((state.status)!=="finished")&&(evt.ctrlKey==false)&&(evt.altKey==false)&&(evt.metaKey==false)){
         evt.preventDefault();
-        state.status="running";
+        if(state.status=="ready"){startTest();}
         key= evt.key;
         if(key===(letters[state.index].textContent)){
             if (state.index===(passage.length-1)){

@@ -24,7 +24,8 @@ html,body{
     border-bottom: 2px solid #fff; 
 }
 .active  { 
-        color:aqua;
+        color:red;
+        background-color: bisque;
      }
 .window{
     border: 1px solid white;
@@ -41,7 +42,10 @@ html,body{
     gap:5px;
 }
 .interval{
-    border: 1px solid aquamarine
+    border: 1px solid aquamarine;
+    width:50px;
+    border-radius: 5px;
+    margin:5px 2px  ;
 }
 .count{
     border: 1px solid rgb(26, 118, 255);
