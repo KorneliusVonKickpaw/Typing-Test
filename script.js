@@ -14,3 +14,31 @@ const accuracyEl= document.getElementById("accuracy");
 const bestEl= document.getElementById("best");
 const charsEl= document.getElementById("chars");
 const restartEl= document.getElementById("reset");
+let passage="";
+function generatePassage(count){
+    let string="";
+    for(let i=0; i<count; i++){
+        let ran = Math.floor((Math.random())*(words.length));
+        if(i!=0){
+            string= string + " " + words[ran];
+        }
+        else{
+            string= string + words[ran];
+        }
+    }
+    return string;
+}
+passage = generatePassage(100);
+let letters;
+function renderPassage(string){
+    passageEl.textContent="";
+    for(let ch of string){
+        let elem = document.createElement("span");
+        elem.classList.add("letters");
+        elem.textContent=ch;
+        passageEl.append(elem);
+    }
+    letters=document.getElementsByClassName("letters");
+    letters[0].classList.add("current");
+}
+renderPassage(passage);
