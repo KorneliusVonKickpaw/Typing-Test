@@ -42,3 +42,55 @@ function renderPassage(string){
     letters[0].classList.add("current");
 }
 renderPassage(passage);
+
+
+const state = {
+  index: 0,              
+  status: "ready",       
+  totalKeystrokes: 0,    
+  correctKeystrokes: 0,  
+  duration: 30,           
+  timerId: null,         
+  endTime: 0,            
+};
+
+function endTest(){};
+
+document.addEventListener("keydown", function (evt){
+    let key = ""; 
+    if((evt.key.length===1)&&((state.status)!=="finished")&&(evt.ctrlKey==false)&&(evt.altKey==false)&&(evt.metaKey==false)){
+        evt.preventDefault();
+        state.status="running";
+        key= evt.key;
+        if(key===(letters[state.index].textContent)){
+            if (state.index===(passage.length-1)){
+                letters[state.index].className="letters correct";
+                state.correctKeystrokes++;
+                state.totalKeystrokes++;
+                state.status="finished";
+            }
+            else{
+                letters[state.index].className="letters correct";
+                state.index++;
+                letters[state.index].className="letters current";
+                state.correctKeystrokes++;
+                state.totalKeystrokes++;
+            }
+        }
+        else{
+            if (state.index===(passage.length-1)){
+                letters[state.index].className="letters incorrect";
+                state.totalKeystrokes++;
+                state.status="finished";
+            }
+            else{
+                letters[state.index].className="letters incorrect";
+                state.index++;
+                letters[state.index].className="letters current";
+                state.totalKeystrokes++;
+            }
+        }
+    }
+    if(state.status==="finished") endTest();
+})
+
