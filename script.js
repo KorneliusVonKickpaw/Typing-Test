@@ -10,7 +10,7 @@ const rawwpmEl= document.getElementById("rawwpm");
 const accuracyEl= document.getElementById("accuracy");
 const bestEl= document.getElementById("best");
 const charsEl= document.getElementById("chars");
-const restartEl= document.getElementById("reset");
+const resetEl= document.getElementById("reset");
 let passage="";let letters;
 const state = {
   index: 0,              
@@ -20,7 +20,8 @@ const state = {
   duration:0,
   startTime:0, 
   timerId: null,         
-  endTime: 0,            
+  endTime: 0,
+  best: [0,0,0]           
 };
 
 modesEl.addEventListener("click", (evt)=>{
@@ -30,6 +31,7 @@ modesEl.addEventListener("click", (evt)=>{
         }
         mode=Number(evt.target.dataset.seconds);
         evt.target.className="interval active";
+        resetEl.click();    
         evt.target.blur();
     }
     counterEl.textContent=mode;
@@ -87,17 +89,23 @@ function endTest(){
 };
 
 function getResult(){
+    let i=1; 
+    if (mode==5) i=0;
+    if (mode==30) i=1;
+    if (mode==60) i=2;
     resultsEl.classList.remove("hidden");
     let wpm, cc, icc, rawwpm, accuracy, min;
     cc= passageEl.querySelectorAll(".correct").length;
     icc= passageEl.querySelectorAll(".incorrect").length;
     min= state.duration/(1000.0*60);
     wpm = Math.round((cc/5.0)/min);
+    if(state.best[i]<wpm){state.best[i]=wpm;}
     rawwpm=Math.round(((cc+icc)/5.0)/min);
     accuracy=((icc+cc)==0)? 0 : Math.round((cc/(cc+icc))*100);
     wpmEl.textContent=wpm;
     rawwpmEl.textContent=rawwpm;
     accuracyEl.textContent=`${accuracy}%`;
+    bestEl.textContent=state.best[i];
     charsEl.textContent=`${cc}/${icc}`;
 }
 
@@ -149,4 +157,15 @@ document.addEventListener("keydown", function (evt){
             }
         }
     }
+})
+
+resetEl.addEventListener("click", function (evt){
+    evt.target.blur();
+    clearInterval(state.timerId);
+    counterEl.textContent=mode;
+    resultsEl.classList.add("hidden");
+    state.index=state.totalKeystrokes=state.correctKeystrokes=0;
+    state.status="ready";
+    passage=generatePassage(100);
+    renderPassage(passage);
 })
