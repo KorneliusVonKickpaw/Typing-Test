@@ -16,7 +16,8 @@ const state = {
   index: 0,              
   status: "ready",       
   totalKeystrokes: 0,    
-  correctKeystrokes: 0, 
+  correctKeystrokes: 0,
+  duration:0,
   startTime:0, 
   timerId: null,         
   endTime: 0,            
@@ -31,7 +32,6 @@ modesEl.addEventListener("click", (evt)=>{
         evt.target.className="interval active";
         evt.target.blur();
     }
-    console.log(mode);
     counterEl.textContent=mode;
 })
 
@@ -55,6 +55,7 @@ function renderPassage(string){
     for(let ch of string){
         let elem = document.createElement("span");
         elem.classList.add("letters");
+        if(ch==" ") elem.classList.add("space");
         elem.textContent=ch;
         passageEl.append(elem);
     }
@@ -72,14 +73,33 @@ function startTest(){
         if (remTime<=0) {
             endTest();
         }
-    },100);
+    },50);
     state.status='running';
 }
 
 function endTest(){
+    const now=Date.now();
+    state.endTime=now;
+    state.duration = now-state.startTime;
     state.status="finished";
     clearInterval(state.timerId);
+    getResult();
 };
+
+function getResult(){
+    resultsEl.classList.remove("hidden");
+    let wpm, cc, icc, rawwpm, accuracy, min;
+    cc= passageEl.querySelectorAll(".correct").length;
+    icc= passageEl.querySelectorAll(".incorrect").length;
+    min= state.duration/(1000.0*60);
+    wpm = Math.round((cc/5.0)/min);
+    rawwpm=Math.round(((cc+icc)/5.0)/min);
+    accuracy=((icc+cc)==0)? 0 : Math.round((cc/(cc+icc))*100);
+    wpmEl.textContent=wpm;
+    rawwpmEl.textContent=rawwpm;
+    accuracyEl.textContent=`${accuracy}%`;
+    charsEl.textContent=`${cc}/${icc}`;
+}
 
 document.addEventListener("keydown", function (evt){
     if(evt.key==="Backspace"){
@@ -105,7 +125,7 @@ document.addEventListener("keydown", function (evt){
                 letters[state.index].className="letters correct";
                 state.correctKeystrokes++;
                 state.totalKeystrokes++;
-                state.status="finished";
+                state.status="finished";endTest();
             }
             else{
                 letters[state.index].className="letters correct";
@@ -119,7 +139,7 @@ document.addEventListener("keydown", function (evt){
             if (state.index===(passage.length-1)){
                 letters[state.index].className="letters incorrect";
                 state.totalKeystrokes++;
-                state.status="finished";
+                state.status="finished";endTest();
             }
             else{
                 letters[state.index].className="letters incorrect";
@@ -129,7 +149,4 @@ document.addEventListener("keydown", function (evt){
             }
         }
     }
-    if(state.status==="finished") endTest();
-    console.log(state);
 })
-
