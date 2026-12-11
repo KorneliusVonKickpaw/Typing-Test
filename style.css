@@ -9,10 +9,16 @@ html,body{
     background-color: #111;
     color:#fff;
     font-family: monospace;
-    background-image: url("https://images.unsplash.com/photo-1569470451072-68314f596aec?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D");
+    /* background-image: url("https://images.unsplash.com/photo-1569470451072-68314f596aec?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"); */
     display: flex;
-        justify-content: center;
+    flex-direction: column;
     align-items: center;
+}
+.chartBox{
+    margin-top: 10px;
+    width:800px;
+    border: 1px solid whitesmoke;
+    border-radius: 10px;
 }
 .hidden{
     display: none;
@@ -33,7 +39,6 @@ html,body{
 .window{
     border: 1px solid orange;
     max-width: 1000px;
-
 }
 .top{
     border: 1px solid white;

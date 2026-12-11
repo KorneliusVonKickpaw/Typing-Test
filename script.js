@@ -89,6 +89,17 @@ function endTest(){
     getResult();
 };
 
+let chart = new Chart(document.getElementById("historyChart"), {
+  type: "line",
+  data: { labels: [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20],
+     datasets: [
+        { label: "WPM-15", data: [/* wpm values */] },
+        { label: "WPM-30", data: [/* wpm values */] },
+        { label: "WPM-60", data: [/* wpm values */] }
+    ] },
+  options: { /* later: colours, y-axis starting at 0 */ },
+});
+
 function getResult(){
     let i=1; 
     if (mode==5) i=0;
@@ -116,7 +127,9 @@ function getResult(){
     if (mode==10) bestEl.textContent= storageManager.best30;
     if (mode==15) bestEl.textContent= storageManager.best60;
     charsEl.textContent=`${cc}/${icc}`;
+    updateChart();
 }
+
 
 document.addEventListener("keydown", function (evt){
     if(evt.key==="Backspace"){
@@ -242,4 +255,16 @@ let storageManager ={
 };
 clearEL.addEventListener("click", function(){ 
     storageManager.clearData();
+    updateChart();
 })
+
+function updateChart(){
+    storageManager.fetchData(5);
+    storageManager.fetchData(10);
+    storageManager.fetchData(15);
+    chart.data.datasets[0].data=storageManager.data15 || [];
+    chart.data.datasets[1].data=storageManager.data30 || [];
+    chart.data.datasets[2].data=storageManager.data60 || [];
+    chart.update();
+}
+updateChart();
