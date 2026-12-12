@@ -1,4 +1,4 @@
-let mode=10; 
+let mode=30; 
 const modesEl = document.getElementById("modes");
 const intervalsEl = document.getElementsByClassName("interval");
 const counterEl= document.getElementById("count");
@@ -12,6 +12,9 @@ const bestEl= document.getElementById("best");
 const charsEl= document.getElementById("chars");
 const resetEl= document.getElementById("reset");
 const clearEL = document.getElementById("clear");
+const cccountEl = document.getElementById("cccount");
+const icccountEl = document.getElementById("icccount");
+const proxyEl = document.getElementById("proxy");
 let passage="";let letters;
 const state = {
   index: 0,              
@@ -37,6 +40,12 @@ modesEl.addEventListener("click", (evt)=>{
     }
     counterEl.textContent=mode;
 })
+
+function keepCursorLine() {
+    const lineHeight = parseFloat(getComputedStyle(passageEl).lineHeight); // e.g. 45
+    const currentLine = Math.round(letters[state.index].offsetTop / lineHeight);
+    passageEl.scrollTo({ top: Math.max(0, currentLine - 1) * lineHeight, behavior: "smooth" });
+}
 
 function generatePassage(count){
     let string="";
@@ -64,15 +73,20 @@ function renderPassage(string){
     }
     letters=document.getElementsByClassName("letters");
     letters[0].classList.add("current");
+    passageEl.scrollTop = 0;
 }
 renderPassage(passage);
 
 function startTest(){
+    hintEl.textContent="Test Started !!";
     state.startTime = Date.now();
     state.endTime= state.startTime + (mode*1000);
     state.timerId = setInterval(function(){
         const remTime = Math.ceil((state.endTime - Date.now())/1000.0);
         counterEl.textContent=remTime;
+        if(remTime<5){
+            counterEl.style.color="red";
+        }
         if (remTime<=0) {
             endTest();
         }
@@ -81,6 +95,7 @@ function startTest(){
 }
 
 function endTest(){
+    hintEl.textContent="Test Finished. Press Reset to restart.";
     const now=Date.now();
     state.endTime=now;
     state.duration = now-state.startTime;
@@ -97,14 +112,15 @@ let chart = new Chart(document.getElementById("historyChart"), {
         { label: "WPM-30", data: [/* wpm values */] },
         { label: "WPM-60", data: [/* wpm values */] }
     ] },
-  options: { /* later: colours, y-axis starting at 0 */ },
+  options:{ maintainAspectRatio: false },
 });
 
 function getResult(){
     let i=1; 
-    if (mode==5) i=0;
-    if (mode==10) i=1;
-    if (mode==15) i=2;
+    if (mode==15) i=0;
+    if (mode==30) i=1;
+    if (mode==60) i=2;
+    proxyEl.classList.add("hidden");
     resultsEl.classList.remove("hidden");
     let wpm, cc, icc, rawwpm, accuracy, min;
     cc= passageEl.querySelectorAll(".correct").length;
@@ -123,10 +139,11 @@ function getResult(){
     rawwpmEl.textContent=rawwpm;
     accuracyEl.textContent=`${accuracy}%`;
     storageManager.fetchData(mode);
-    if (mode==5) bestEl.textContent= storageManager.best15;
-    if (mode==10) bestEl.textContent= storageManager.best30;
-    if (mode==15) bestEl.textContent= storageManager.best60;
-    charsEl.textContent=`${cc}/${icc}`;
+    if (mode==15) bestEl.textContent= storageManager.best15;
+    if (mode==30) bestEl.textContent= storageManager.best30;
+    if (mode==60) bestEl.textContent= storageManager.best60;
+    cccountEl.textContent=cc;
+    icccountEl.textContent=icc;
     updateChart();
 }
 
@@ -143,6 +160,7 @@ document.addEventListener("keydown", function (evt){
             letters[state.index].className="letters";
             state.index = state.index-1;
             letters[state.index].className="letters current";
+            keepCursorLine();
         }
     }
     let key = ""; 
@@ -161,20 +179,32 @@ document.addEventListener("keydown", function (evt){
                 letters[state.index].className="letters correct";
                 state.index++;
                 letters[state.index].className="letters current";
+                keepCursorLine();
                 state.correctKeystrokes++;
                 state.totalKeystrokes++;
             }
         }
         else{
             if (state.index===(passage.length-1)){
-                letters[state.index].className="letters incorrect";
+                if(letters[state.index].textContent==" "){
+                    letters[state.index].className="letters incorrectspace incorrect";
+                }
+                else{
+                    letters[state.index].className="letters incorrect";
+                }
                 state.totalKeystrokes++;
                 state.status="finished";endTest();
             }
             else{
-                letters[state.index].className="letters incorrect";
+                if(letters[state.index].textContent==" "){
+                    letters[state.index].className="letters incorrectspace incorrect";
+                }
+                else{
+                    letters[state.index].className="letters incorrect";
+                }
                 state.index++;
                 letters[state.index].className="letters current";
+                keepCursorLine();
                 state.totalKeystrokes++;
             }
         }
@@ -183,11 +213,14 @@ document.addEventListener("keydown", function (evt){
 
 resetEl.addEventListener("click", function (evt){
     evt.target.blur();
+    counterEl.style.color="black";
     clearInterval(state.timerId);
     counterEl.textContent=mode;
+    proxyEl.className="proxy";
     resultsEl.classList.add("hidden");
     state.index=state.totalKeystrokes=state.correctKeystrokes=0;
     state.status="ready";
+    hintEl.textContent="Start typing to Begin!!"
     passage=generatePassage(100);
     renderPassage(passage);
 })
@@ -197,22 +230,22 @@ let storageManager ={
     data30:[],best30:0,
     data60:[],best60:0,
     fetchData: function(mode){
-        if(mode==5){
+        if(mode==15){
             this.data15=JSON.parse(localStorage.getItem(`15`)) || [];
             this.best15=JSON.parse(localStorage.getItem(`b15`)) || 0;
         }
-        if(mode==10){
+        if(mode==30){
             this.data30=JSON.parse(localStorage.getItem(`30`)) || [];
             this.best30=JSON.parse(localStorage.getItem(`b30`)) || 0;
         }
-        if(mode==15){
+        if(mode==60){
             this.data60=JSON.parse(localStorage.getItem(`60`)) || [];
             this.best60=JSON.parse(localStorage.getItem(`b60`)) || 0;
         }
     },
     addData: function(val,best,mode){
         this.fetchData(mode);
-        if(mode==5){
+        if(mode==15){
             if(this.data15.length>=20)
             this.data15.shift();
             this.data15.push(val);
@@ -222,7 +255,7 @@ let storageManager ={
                 localStorage.setItem(`b15`,this.best15);
             }
         }
-        if(mode==10){
+        if(mode==30){
             if(this.data30.length>=20)
             this.data30.shift();
             this.data30.push(val);
@@ -232,7 +265,7 @@ let storageManager ={
                 localStorage.setItem(`b30`,this.best30);
             }
         }
-        if(mode==15){
+        if(mode==60){
             if(this.data60.length>=20)
             this.data60.shift();
             this.data60.push(val);
@@ -259,9 +292,9 @@ clearEL.addEventListener("click", function(){
 })
 
 function updateChart(){
-    storageManager.fetchData(5);
-    storageManager.fetchData(10);
     storageManager.fetchData(15);
+    storageManager.fetchData(30);
+    storageManager.fetchData(60);
     chart.data.datasets[0].data=storageManager.data15 || [];
     chart.data.datasets[1].data=storageManager.data30 || [];
     chart.data.datasets[2].data=storageManager.data60 || [];

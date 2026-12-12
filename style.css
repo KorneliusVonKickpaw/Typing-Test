@@ -6,87 +6,159 @@
 html,body{
     height:100%;
     width:100%;
-    background-color: #111;
-    color:#fff;
+    background-color: #f3e6c8;
+    color:#111;
     font-family: monospace;
-    /* background-image: url("https://images.unsplash.com/photo-1569470451072-68314f596aec?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"); */
-    display: flex;
+    background-image: url("https://images.unsplash.com/photo-1647736072115-8bce75cb7eb1?q=80&w=1498&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D");
+    background-size: cover;
+    display:flex;
     flex-direction: column;
-    align-items: center;
+    align-items: center; 
+    justify-content: space-evenly;      
 }
-.chartBox{
-    margin-top: 10px;
-    width:800px;
-    border: 1px solid whitesmoke;
+:root {
+  --ink: #3b2f2a;        
+  --muted: #9a8f82;      
+  --accent: #c0582f;     
+  --correct: #4c7a3a;    
+  --wrong: #b3261e;      
+  --card: rgba(255, 248, 230, 0.78);
+}
+.chartBox {
+    border: 2px solid rgb(0, 0, 0);
     border-radius: 10px;
+    position: relative;   
+    width: 100%;          
+    max-width: 700px;    
+    height: 300px;    
+}
+.window{
+    border: 2px solid rgb(0, 0, 0);
+    border-radius: 10px;
+    width: 100%; max-width: 1000px;
+    /* background-color: burlywood; */
+    padding:10px;
 }
 .hidden{
     display: none;
 }
 .correct   { 
-    color: rgb(88, 255, 88); 
+    color: rgb(83, 184, 0); 
 }
 .incorrect { 
     color: rgb(255, 59, 59); 
 }
+.incorrectspace{
+    background-color: red;
+}
 .current   { 
-    border-bottom: 2px solid #fff; 
+    border-bottom: 2px solid #111; 
 }
 .active  { 
         color:red;
         background-color: bisque;
      }
-.window{
-    border: 1px solid orange;
-    max-width: 1000px;
-}
+
 .top{
-    border: 1px solid white;
+    /* border: 1px solid white; */
     display: flex;
     justify-content: space-between;
 }
 .modes{
-    border: 1px solid rgb(251, 61, 61);
+    /* border-radius: 5px; */
+    /* border: 1px solid rgb(0, 0, 0); */
     display:flex;
     gap:5px;
+    padding: 0px 5px;
 }
 .interval{
-    border: 1px solid aquamarine;
+    font-family: Comic Sans MS;
     width:50px;
     border-radius: 5px;
     margin:5px 2px  ;
 }
 .count{
-    border: 1px solid rgb(26, 118, 255);
-        font-size: 30px;
+    font-family: Comic Sans MS;
+    /* border: 1px solid rgb(26, 118, 255); */
+    font-size: 30px;
+    margin-right: 10px;
+    font-weight: 600;
 }
 .mid{
-    border: 1px solid white;
+    /* border: 1px solid white; */
 }
 .passage{
-    border: 1px solid rgba(255, 255, 255, 0.326);
-        font-size: 30px;
+    position: relative;  
+    /* border: 1px solid rgba(255, 255, 255, 0.326); */
+    font-size: 30px;
+    line-height: 1.5;                  
+    height: calc(3 * 1.5em);           
+    overflow: hidden;                  
 }
 .msg{
-    border: 1px solid white;
+    /* border: 1px solid white; */
     font-size: 20px;
-    color:rgb(251, 255, 22);
+    color:rgb(0, 123, 255);
+    margin:5px;
 }
 .bottom{
-    border: 1px solid rgb(251, 255, 22);
+    /* border: 1px solid rgb(251, 255, 22); */
     display: flex;
     justify-content: space-between;
+    align-items: center;
+    padding:2px 5px;
 }
 .results{
-    border: 1px solid white;
+    /* border: 1px solid white; */
 }
 .parameters{
     display: flex;
+    gap:5px;
 }
 .metric{
     font-size: 20px;
+    font-family: Comic Sans MS;
     align-items: center;
-    border: 1px solid maroon;
+    /* border: 1px solid maroon; */
     display: flex;
     flex-direction: column;
+    padding: 1px 5px;
+}
+.value{
+    color:rgb(0, 123, 255);
+    font-weight: 400;
+}
+.qty{
+    color:#111;
+    font-weight: 400;
+}
+#chars{
+    display:flex
+}
+#cccount{
+    color:rgb(55, 174, 0);
+}
+#icccount{
+    color:red;
+}
+.buttons{
+    display:flex;
+    gap:10px;
+}
+.reset{
+    font-family: Comic Sans MS;
+    border-radius: 5px;
+    width:60px;
+    height:40px;
+    font-weight: 500;
+    background-color: white;
+}
+.clear{
+    font-family: Comic Sans MS;
+    border-radius: 5px;
+    width:60px;
+    height:40px;
+    font-size: 12px;
+    font-weight: 600;
+    background-color: white;
 }
