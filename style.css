@@ -84,9 +84,7 @@ html,body{
     margin-right: 10px;
     font-weight: 600;
 }
-.mid{
-    /* border: 1px solid white; */
-}
+
 .passage{
     position: relative;  
     /* border: 1px solid rgba(255, 255, 255, 0.326); */
@@ -108,9 +106,7 @@ html,body{
     align-items: center;
     padding:2px 5px;
 }
-.results{
-    /* border: 1px solid white; */
-}
+
 .parameters{
     display: flex;
     gap:5px;
